@@ -484,3 +484,10 @@ html,body,body *,body *::before,body *::after{-webkit-tap-highlight-color:transp
 
 #flight-option:disabled{display:none}
 :focus-visible{outline:2px solid #8acaff;outline-offset:2px}
+
+/* --- 26 Dec 2026 audit pass (verified findings only) --- */
+#app-main{display:contents}
+@media(max-width:520px){#options-btn{width:44px;height:44px}}
+@media(max-width:360px){
+  #iss-controls{bottom:calc(46px + env(safe-area-inset-bottom))}
+}

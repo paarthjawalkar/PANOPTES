@@ -21,10 +21,13 @@
 {"@context":"https://schema.org","@type":"WebApplication","name":"PANOPTES","url":"https://panoptes-earth.pages.dev/","applicationCategory":"EducationalApplication","operatingSystem":"Any web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free live 3D Earth explorer with real-time ISS tracking, satellite orbits, temperature layer and place search.","creator":{"@type":"Person","name":"Paarth Jawalkar"}}
 </script>
 <link rel="icon" type="image/png" href="assets/eye.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#000000">
 <link href="https://cdn.jsdelivr.net/npm/cesium@1.120/Build/Cesium/Widgets/widgets.css" rel="stylesheet" integrity="sha384-ghEeMdcWWzRv/BPeUcX835vcKDGrxvROXisl/Btpv3GeekBUXTSPVcFJpI1Tcrgp" crossorigin="anonymous">
-<link rel="stylesheet" href="style.css?v=27-0-33">
+<link rel="stylesheet" href="style.css?v=27-0-34">
 </head>
 <body>
+<main id="app-main">
 <h1 class="sr-only">PANOPTES - a free live 3D Earth explorer with real-time ISS tracking</h1>
 <div id="boot">
   <img id="boot-eye" src="assets/eye.png" alt="">
@@ -73,10 +76,12 @@
   <p class="muted">Aircraft positions are paused; no flight provider supplies live positions to this preview. The candidate adsb.lol feed failed upstream, so this page does not credit it as active flight data. Other emailed providers have not yet replied. Google Photorealistic 3D Tiles are not enabled. This app is not for navigation.</p>
 
 </div>
-<div id="help" class="glass hidden" role="dialog"><button class="aux-close" aria-label="Close">&times;</button><h2>Help</h2><p>Search for a place, then drag and pinch to explore. Tap the compass to face north. Tap the eye to return to Earth. Hold the eye to clear the current view.</p></div>
-<div id="faq" class="glass hidden" role="dialog"><button class="aux-close" aria-label="Close">&times;</button><h2>FAQ</h2><p>Why are flights paused? The free data feed is unavailable right now. No flights are invented. Why do some buildings look plain? This view uses open building geometry, not photorealistic models.</p></div>
-<div id="contact" class="glass hidden" role="dialog"><button class="aux-close" aria-label="Close">&times;</button><h2>Contact</h2><p>Questions or feedback? Email <a href="mailto:paarthjawalkar+panoptes@gmail.com">Email PANOPTES</a>.</p><p>GitHub: <a href="https://github.com/paarthjawalkar" target="_blank" rel="noopener noreferrer">github.com/paarthjawalkar ↗</a></p></div>
+<div id="help" class="glass hidden" role="dialog" aria-label="Help"><button class="aux-close" aria-label="Close">&times;</button><h2>Help</h2><p>Search for a place, then drag and pinch to explore. Tap the compass to face north. Tap the eye to return to Earth. Hold the eye to clear the current view.</p></div>
+<div id="faq" class="glass hidden" role="dialog" aria-label="FAQ"><button class="aux-close" aria-label="Close">&times;</button><h2>FAQ</h2><p>Why are flights paused? The free data feed is unavailable right now. No flights are invented. Why do some buildings look plain? This view uses open building geometry, not photorealistic models.</p></div>
+<div id="contact" class="glass hidden" role="dialog" aria-label="Contact"><button class="aux-close" aria-label="Close">&times;</button><h2>Contact</h2><p>Questions or feedback? Email <a href="mailto:paarthjawalkar+panoptes@gmail.com">Email PANOPTES</a>.</p><p>GitHub: <a href="https://github.com/paarthjawalkar" target="_blank" rel="noopener noreferrer">github.com/paarthjawalkar ↗</a></p></div>
 <div id="support" class="glass hidden" role="dialog" aria-label="Support"><button class="aux-close" aria-label="Close">&times;</button><p class="support-eyebrow">PANOPTES / HELP</p><h2>How can we help?</h2><p class="support-intro">Tell us what happened. A device, browser, and screenshot make a bug easier to track down.</p><div class="support-grid"><a class="support-link" href="https://github.com/paarthjawalkar/PANOPTES/issues" target="_blank" rel="noopener noreferrer"><strong>Report a bug</strong><span>Open a public GitHub issue ↗</span></a><a class="support-link" href="mailto:paarthjawalkar+panoptes@gmail.com?subject=PANOPTES%20support"><strong>Email support</strong><span>Send a private message ↗</span></a></div><p class="support-foot">Flights are paused until a permitted live feed works. PANOPTES is not for navigation.</p></div>
+
+</main>
 
 <script>
 /* Keep the initial draw free of Cesium parsing, terrain work and GPU setup.
@@ -94,7 +99,7 @@
     cesium.onerror=globeLoadFailed;
     cesium.onload=function(){
       var satellite=document.createElement('script');satellite.src='assets/satellite.min.js?v=27-0-27';
-      satellite.onload=function(){var app=document.createElement('script');app.src='app.js?v=27-0-33';app.onerror=globeLoadFailed;document.body.appendChild(app)};
+      satellite.onload=function(){var app=document.createElement('script');app.src='app.js?v=27-0-34';app.onerror=globeLoadFailed;document.body.appendChild(app)};
       satellite.onerror=globeLoadFailed;
       document.body.appendChild(satellite);
     };

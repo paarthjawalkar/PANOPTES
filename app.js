@@ -221,8 +221,19 @@ optionsBtn.onclick = () => {
   const modal=document.getElementById('settings');
   if(!modal.classList.contains('hidden')){document.getElementById('settings-close').click();optionsMenu.classList.add('hidden');optionsBtn.setAttribute('aria-expanded','false');return}
   const open=optionsMenu.classList.toggle('hidden');optionsBtn.setAttribute('aria-expanded',String(!open));
+  if(!open)placeOptionsMenu();
 };
-document.getElementById('flight-status').onclick = () => { if(!document.getElementById('settings').classList.contains('hidden'))return; optionsMenu.classList.remove('hidden'); optionsBtn.setAttribute('aria-expanded', 'true'); };
+/* Anchor the menu under its own button instead of the far top-right corner. */
+function placeOptionsMenu(){
+  optionsMenu.style.top='';optionsMenu.style.left='';optionsMenu.style.right='';
+  const r=optionsBtn.getBoundingClientRect();
+  optionsMenu.style.top=Math.round(r.bottom+8)+'px';
+  optionsMenu.style.right=Math.max(8,Math.round(window.innerWidth-r.right))+'px';
+  let m=optionsMenu.getBoundingClientRect();
+  if(m.left<8){optionsMenu.style.right='auto';optionsMenu.style.left='8px';m=optionsMenu.getBoundingClientRect();}
+  if(m.bottom>window.innerHeight-8)optionsMenu.style.top=Math.max(8,Math.round(window.innerHeight-m.height-8))+'px';
+}
+document.getElementById('flight-status').onclick = () => { if(!document.getElementById('settings').classList.contains('hidden'))return; optionsMenu.classList.remove('hidden'); optionsBtn.setAttribute('aria-expanded', 'true'); placeOptionsMenu(); };
 for(const name of ['about','help','faq','contact','support']){
   const id=name==='about'?'info':name;
   document.getElementById(name+'-option').onclick=()=>{optionsMenu.classList.add('hidden');optionsBtn.setAttribute('aria-expanded','false');document.getElementById(id).classList.remove('hidden')};
@@ -479,7 +490,7 @@ q.addEventListener('keydown',e=>{if(e.key==='Enter')q.blur()});
 /* Adaptive quality: conservative on slow networks and small devices; user may override. */
 const qualitySelect=document.getElementById('quality');
 const settings=document.getElementById('settings');
-document.getElementById('settings-option').onclick=()=>{optionsMenu.classList.add('hidden');settings.classList.remove('hidden')};
+document.getElementById('settings-option').onclick=()=>{optionsMenu.classList.add('hidden');optionsBtn.setAttribute('aria-expanded','false');settings.classList.remove('hidden')};
 document.getElementById('settings-close').onclick=()=>{settings.classList.add('hidden');settingsTrack.classList.remove('appearance-open');appearancePanel.inert=true;appearancePanel.setAttribute('aria-hidden','true');document.getElementById('settings-main').inert=false;document.getElementById('settings-main').setAttribute('aria-hidden','false')};
 const settingsTrack=document.getElementById('settings-track'),appearancePanel=document.getElementById('settings-appearance');
 function setAppearancePage(open){
