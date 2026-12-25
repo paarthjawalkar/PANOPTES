@@ -24,7 +24,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#000000">
 <link href="https://cdn.jsdelivr.net/npm/cesium@1.120/Build/Cesium/Widgets/widgets.css" rel="stylesheet" integrity="sha384-ghEeMdcWWzRv/BPeUcX835vcKDGrxvROXisl/Btpv3GeekBUXTSPVcFJpI1Tcrgp" crossorigin="anonymous">
-<link rel="stylesheet" href="style.css?v=27-0-34">
+<link rel="stylesheet" href="style.css?v=27-0-35">
 </head>
 <body>
 <main id="app-main">
@@ -99,7 +99,7 @@
     cesium.onerror=globeLoadFailed;
     cesium.onload=function(){
       var satellite=document.createElement('script');satellite.src='assets/satellite.min.js?v=27-0-27';
-      satellite.onload=function(){var app=document.createElement('script');app.src='app.js?v=27-0-34';app.onerror=globeLoadFailed;document.body.appendChild(app)};
+      satellite.onload=function(){var app=document.createElement('script');app.src='app.js?v=27-0-35';app.onerror=globeLoadFailed;document.body.appendChild(app)};
       satellite.onerror=globeLoadFailed;
       document.body.appendChild(satellite);
     };

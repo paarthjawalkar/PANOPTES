@@ -29,6 +29,35 @@ viewer.scene.globe.oceanNormalMapUrl = Cesium.buildModuleUrl("Assets/Textures/wa
 // Gentle blue limb and horizon haze. Keep Cesium's native sky/ground scattering,
 // rather than overlaying a screen-space halo that would drift as the camera moves.
 viewer.scene.skyAtmosphere.show = true;
+
+/* Perf (26 Dec): Cesium builds the sky-atmosphere mesh at 256x256 slices and evaluates
+   the scattering in the VERTEX shader (SkyAtmosphere.perFragmentAtmosphere is false by
+   default), so ~131k vertex invocations per frame each run the 16-sample x 4-light-step
+   scattering loop. Measured on the phone profile: that one pass cost ~33 ms of a 115 ms
+   frame, the single largest item. The atmosphere is a smooth gradient, so a 64x64 mesh
+   (4,489 verts / 24,576 indices instead of 67,081 / 393,216) draws the same silhouette
+   and colour for ~1/16 of the vertex work. */
+function panoptesCheapSkyAtmosphere(){
+  try{
+    const atmosphere=viewer.scene.skyAtmosphere;
+    const command=atmosphere&&atmosphere._command;
+    if(!command||!command.vertexArray||command.vertexArray.panoptesLowRes)return false;
+    const geometry=Cesium.EllipsoidGeometry.createGeometry(new Cesium.EllipsoidGeometry({
+      radii:new Cesium.Cartesian3(1,1,1),slicePartitions:64,stackPartitions:64,
+      vertexFormat:Cesium.VertexFormat.POSITION_ONLY}));
+    const vertexArray=Cesium.VertexArray.fromGeometry({
+      context:viewer.scene.context,geometry,
+      attributeLocations:Cesium.GeometryPipeline.createAttributeLocations(geometry),
+      bufferUsage:Cesium.BufferUsage.STATIC_DRAW});
+    vertexArray.panoptesLowRes=true;
+    command.vertexArray=vertexArray;
+    return true;
+  }catch(error){return false}
+}
+viewer.scene.postRender.addEventListener(function panoptesSkyAtmosphereOnce(){
+  viewer.scene.postRender.removeEventListener(panoptesSkyAtmosphereOnce);
+  panoptesCheapSkyAtmosphere();
+});
 viewer.scene.skyAtmosphere.brightnessShift = 0.24;
 viewer.scene.skyAtmosphere.saturationShift = 0.18;
 viewer.scene.skyAtmosphere.atmosphereLightIntensity = 12;
